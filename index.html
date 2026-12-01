@@ -442,6 +442,15 @@ footer.foot p { margin-top: var(--space-sm); max-width: 48ch; }
   .rrow, .chk { grid-template-columns: minmax(0, 1fr); }
   .rrow .tag, .chk .tag { grid-row: auto; grid-column: 1; justify-self: start; }
 }
+/* Hinweis Klickdummy */
+.demo-note { max-width: min(560px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-card); color: var(--color-ink); box-shadow: 0 24px 64px var(--color-shadow); }
+.demo-note::backdrop { background: color-mix(in oklch, var(--color-ink) 28%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.demo-note .in { padding: var(--space-xl); }
+.demo-note .kicker { margin: 0 0 var(--space-xs); }
+.demo-note h2 { margin: 0 0 var(--space-sm); font-size: var(--text-xl); line-height: 1.2; }
+.demo-note p.t { margin: 0 0 var(--space-lg); font-size: var(--text-md); line-height: 1.6; }
+.demo-note .btn { width: 100%; }
+@media (min-width: 600px) { .demo-note .btn { width: auto; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .card:hover, .btn:active { transform: none; }
@@ -660,7 +669,7 @@ footer.foot p { margin-top: var(--space-sm); max-width: 48ch; }
 <footer class="foot">
   <div class="container">
     <div><a href="#/" class="logo"><span class="mark" aria-hidden="true">n</span><span>newskit<span class="tld">.ai</span></span></a><p data-i18n="foot.t">Open-Source-Bauanleitungen für KI im Journalismus. Inhalte unter MIT-Lizenz. Dies ist ein Klickdummy mit Beispieldaten.</p></div>
-    <nav aria-label="Rechtliches"><a href="#/">Impressum</a><a href="#/">Datenschutz</a><a href="#/" data-i18n="foot.rules">Regeln für Einreichungen</a></nav>
+    <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#/" data-i18n="foot.rules">Regeln für Einreichungen</a></nav>
   </div>
 </footer>
 <div id="toasts" aria-live="polite"></div>
@@ -2498,6 +2507,24 @@ $("#burger").onclick = () => { const o = $("#mnav").classList.toggle("on"); $("#
 $$(".lang button").forEach(b => b.onclick = () => { setLang(b.dataset.lang); renderAuth(); });
 addEventListener("hashchange", route);
 heroFile(); $("#homeReport").innerHTML = reportHTML(SOL[1]); renderCmp(); renderAuth(); route();
+})();
+</script>
+<dialog class="demo-note" id="demo-note" aria-labelledby="demo-note-h">
+  <div class="in">
+    <p class="kicker">Hinweis</p>
+    <h2 id="demo-note-h">Dies ist ein Klickdummy</h2>
+    <p class="t">newskit.ai ist derzeit ein Klickdummy. Anmeldung, Newsletter, Updates und Einreichungen sind nur Demonstrationen: Ihre Eingaben bleiben in Ihrem Browser, werden nicht an mich übertragen und nicht gespeichert. Auch die Prüfung hochgeladener Dateien läuft ausschließlich in Ihrem Browser. Die Downloads der Bauanleitungen werden ebenfalls dort erzeugt. Bitte geben Sie in die Formulare dennoch keine echten personenbezogenen Daten ein.</p>
+    <form method="dialog"><button class="btn pri" value="ok" autofocus>Verstanden</button></form>
+  </div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('demo-note'), k = 'newskit-hinweis';
+  var seen = false;
+  try { seen = sessionStorage.getItem(k) === '1'; } catch (e) {}
+  if (seen || !d || typeof d.showModal !== 'function') return;
+  d.addEventListener('close', function () { try { sessionStorage.setItem(k, '1'); } catch (e) {} });
+  d.showModal();
 })();
 </script>
 </body>
